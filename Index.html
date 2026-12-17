@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Habit Tracker — Daily Habit Tracker & Cloud Analytics</title>
+  <title>Q.Habit.Tracker — Daily Habit Tracker & Cloud Analytics</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js -->
@@ -45,7 +45,7 @@
     /* Tactile Sticker Stamp Animation */
     @keyframes stickerPop {
       0% {
-        transform: scale(1.65) rotate(-18deg);
+        transform: scale(2.6) rotate(-32deg);
         opacity: 0;
         filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.22));
       }
@@ -64,7 +64,7 @@
     }
 
     .sticker-stamped {
-      animation: stickerPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: stickerPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       transform: rotate(var(--sticker-tilt, -5deg));
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
     }
@@ -91,7 +91,7 @@
       pointer-events: none;
       z-index: 9999;
       border-radius: 3px;
-      animation: confettiBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: confettiBurst 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Card hover lift */
@@ -99,8 +99,8 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .habit-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.06), 0 4px 10px -6px rgba(28, 25, 23, 0.04);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -10px rgba(28, 25, 23, 0.16), 0 6px 12px -6px rgba(28, 25, 23, 0.08);
     }
 
     /* Smooth progress ring */
@@ -112,11 +112,12 @@
 
     /* Toast animation */
     @keyframes slideUpFade {
-      0% { transform: translate(-50%, 16px); opacity: 0; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
+      0% { transform: translateY(28px) scale(0.9); opacity: 0; }
+      60% { transform: translateY(-4px) scale(1.03); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
     }
     .toast-enter {
-      animation: slideUpFade 0.25s ease-out forwards;
+      animation: slideUpFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Hide number input spinners for cleaner numeric boxes */
@@ -128,97 +129,296 @@
     input[type=number] {
       -moz-appearance: textfield;
     }
+
+    /* ============================================================
+       TAILWIND v4 UTILITY SHIMS (markup uses them; CDN build is v3)
+       ============================================================ */
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(28, 25, 23, 0.06); }
+    .backdrop-blur-xs { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+    /* ============================================================
+       HIGHLY VISIBLE SELECTED / FOCUSED FIELDS
+       Indigo border + glow + tinted fill, and the field's label turns indigo.
+       ============================================================ */
+    input:not([type=hidden]), select, textarea {
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    input:not([type=hidden]):focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: #6366F1 !important;
+      background-color: #EEF2FF !important;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.28), 0 8px 20px -8px rgba(99, 102, 241, 0.55) !important;
+    }
+    label { transition: color .2s ease; }
+    div:focus-within > label { color: #4F46E5 !important; }
+    .habit-card:focus-within {
+      border-color: #6366F1 !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18), 0 14px 30px -10px rgba(99, 102, 241, 0.35);
+    }
+
+    /* ============================================================
+       GENERAL APP ANIMATIONS
+       ============================================================ */
+    @keyframes fadeUp {
+      0%   { opacity: 0; transform: translateY(22px) scale(0.97); }
+      100% { opacity: 1; transform: none; }
+    }
+    .anim-fade-up { animation: fadeUp .6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.82); }
+      60%  { opacity: 1; transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .anim-pop-in { animation: popIn .45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .bar-shimmer { position: relative; overflow: hidden; }
+    .bar-shimmer::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    @keyframes flame {
+      0%, 100% { transform: scale(1) rotate(-6deg); }
+      50%      { transform: scale(1.25) rotate(6deg); }
+    }
+    .anim-flame { display: inline-block; animation: flame 1.1s ease-in-out infinite; }
+
+    @keyframes cardHitGlow {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      100% { box-shadow: 0 0 0 22px rgba(16, 185, 129, 0); }
+    }
+    .card-hit-pulse { animation: cardHitGlow 0.9s ease-out 2; }
+
+    /* Full-year heatmap sizing */
+    .heatmap-wrap { --cell: 12px; --gap: 3px; }
+    @media (min-width: 640px) { .heatmap-wrap { --cell: 14px; --gap: 4px; } }
+    .heat-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--cell)); grid-auto-columns: var(--cell); gap: var(--gap); }
+    .heat-months { display: grid; grid-template-columns: repeat(53, var(--cell)); column-gap: var(--gap); height: 14px; margin-bottom: 4px; font-size: 10px; line-height: 14px; white-space: nowrap; }
+    .heat-months-spacer { height: 14px; margin-bottom: 4px; }
+    .heat-days { display: grid; grid-template-rows: repeat(7, var(--cell)); gap: var(--gap); font-size: 9px; line-height: var(--cell); }
+    .heat-cell { width: var(--cell); height: var(--cell); border-radius: 3px; cursor: pointer; transition: transform .15s ease; }
+    .heat-cell:hover { transform: scale(1.45); position: relative; z-index: 2; }
+    @keyframes cellIn { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+    .heat-cell-in { animation: cellIn .4s ease-out both; }
+
+    /* ============================================================
+       ANIMATED LOGIN SCREEN
+       ============================================================ */
+    .auth-bg {
+      background: linear-gradient(120deg, #FEF3C7, #E0E7FF, #D1FAE5, #FCE7F3, #FEF3C7);
+      background-size: 400% 400%;
+      animation: gradientShift 16s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+    }
+    .auth-dots {
+      position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(rgba(28,25,23,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .blob {
+      position: absolute; border-radius: 9999px; filter: blur(50px); opacity: .55; pointer-events: none;
+      animation: blobMove 18s ease-in-out infinite;
+    }
+    @keyframes blobMove {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(50px, -60px) scale(1.18); }
+      66%      { transform: translate(-40px, 40px) scale(0.9); }
+    }
+    .float-sticker {
+      position: absolute; font-size: 2.2rem; opacity: .9; user-select: none; pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
+      animation: floatY 6s ease-in-out infinite; animation-delay: var(--d, 0s);
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0) rotate(var(--r, -8deg)); }
+      50%      { transform: translateY(-24px) rotate(calc(var(--r, -8deg) * -1)); }
+    }
+    @keyframes cardEnter {
+      0%   { opacity: 0; transform: translateY(46px) scale(0.92); }
+      100% { opacity: 1; transform: none; }
+    }
+    .auth-card { animation: cardEnter .85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .auth-stagger > * { animation: fadeUp .6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .auth-stagger > *:nth-child(1) { animation-delay: .15s; }
+    .auth-stagger > *:nth-child(2) { animation-delay: .25s; }
+    .auth-stagger > *:nth-child(3) { animation-delay: .3s; }
+    .auth-stagger > *:nth-child(4) { animation-delay: .35s; }
+    .auth-stagger > *:nth-child(5) { animation-delay: .45s; }
+    .auth-stagger > *:nth-child(6) { animation-delay: .52s; }
+    .auth-stagger > *:nth-child(7) { animation-delay: .6s; }
+
+    @keyframes logoBounce {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50%      { transform: rotate(6deg) translateY(-7px); }
+    }
+    .logo-bounce { animation: logoBounce 2.6s ease-in-out infinite; }
+    .draw-check path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawCheck .8s .5s ease-out forwards; }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #4F46E5, #10B981, #F59E0B, #EC4899, #4F46E5);
+      background-size: 300% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: textFlow 7s linear infinite;
+    }
+    @keyframes textFlow { to { background-position: 300% center; } }
+
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite;
+    }
+    @keyframes shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); } 40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }  80% { transform: translateX(4px); }
+    }
+    .auth-shake { animation: shake .45s ease; }
+
+    .dev-credit { background-image: linear-gradient(90deg, #FFFBEB, #EEF2FF, #ECFDF5); }
+
+    /* Respect users who turn off motion in their OS */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== FULL-SCREEN MULTI-ACCOUNT AUTH SCREEN ==================== -->
-  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper overflow-y-auto" style="background-image: radial-gradient(#DDD9D0 1px, transparent 1px); background-size: 22px 22px;">
-    <div class="w-full max-w-md bg-white rounded-3xl border border-borderWarm shadow-xl p-6 sm:p-8 my-auto">
-      <!-- Brand Header -->
-      <div class="text-center mb-6">
-        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shadow-md border-2 border-white -rotate-6 select-none">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-ink">Habit Tracker</h1>
-        <p class="text-sm text-muted mt-1">Track daily values, hit targets, and sync across devices.</p>
-      </div>
+  <!-- ==================== FULL-SCREEN ANIMATED AUTH SCREEN ==================== -->
+  <div id="auth-screen" class="auth-bg fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto overflow-x-hidden">
+    <!-- Animated colour blobs -->
+    <div class="blob" style="width:340px;height:340px;background:#FBBF24;top:-80px;left:-90px;"></div>
+    <div class="blob" style="width:320px;height:320px;background:#818CF8;bottom:-100px;right:-80px;animation-delay:-6s;"></div>
+    <div class="blob" style="width:260px;height:260px;background:#34D399;top:42%;left:62%;animation-delay:-12s;"></div>
+    <div class="auth-dots"></div>
 
-      <!-- Auth Mode Tabs -->
-      <div class="grid grid-cols-2 bg-stone-100 p-1 rounded-xl border border-stone-200/80 mb-5">
-        <button id="auth-tab-signin" type="button" onclick="setAuthMode('signin')" class="py-2 rounded-lg text-sm font-bold bg-white text-ink shadow-xs transition-all">
-          Sign In
-        </button>
-        <button id="auth-tab-signup" type="button" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-sm font-bold text-stone-500 hover:text-ink transition-all">
-          Create Account
-        </button>
-      </div>
+    <!-- Floating habit stickers -->
+    <span class="float-sticker hidden sm:block" style="top:12%;left:10%;--d:0s;--r:-10deg;">🏃</span>
+    <span class="float-sticker hidden sm:block" style="top:22%;right:12%;--d:-1.5s;--r:8deg;">💧</span>
+    <span class="float-sticker hidden sm:block" style="bottom:18%;left:14%;--d:-3s;--r:12deg;">📖</span>
+    <span class="float-sticker hidden sm:block" style="bottom:12%;right:16%;--d:-2s;--r:-6deg;">⭐</span>
+    <span class="float-sticker hidden md:block" style="top:56%;left:5%;--d:-4s;--r:6deg;">⚡</span>
+    <span class="float-sticker hidden md:block" style="top:7%;left:47%;--d:-2.5s;--r:-12deg;">🔥</span>
 
-      <!-- Error Alert Box -->
-      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
-
-      <!-- Email & Password Form -->
-      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-        <!-- Display Name (Registration Only) -->
-        <div id="auth-name-field" class="hidden">
-          <label for="auth-display-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Display Name</label>
-          <input type="text" id="auth-display-name" maxlength="40" autocomplete="name" placeholder="e.g., Alex Morgan" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all" />
-        </div>
-
-        <div>
-          <label for="auth-email" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Email Address</label>
-          <input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all" />
-        </div>
-
-        <!-- Password Input with Show / Hide Toggle -->
-        <div>
-          <label for="auth-password" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Password</label>
-          <div class="relative">
-            <input
-              type="password"
-              id="auth-password"
-              required
-              minlength="6"
-              autocomplete="current-password"
-              placeholder="At least 6 characters"
-              class="w-full pl-4 pr-12 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all"
-            />
-            <button
-              type="button"
-              id="toggle-password-btn"
-              onclick="togglePasswordVisibility()"
-              aria-label="Show password"
-              aria-pressed="false"
-              title="Show password"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-stone-400 hover:text-ink focus:outline-none transition-colors rounded-r-xl"
-            >
-              <!-- Eye Icon (Show Password) -->
-              <svg id="eye-icon-show" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <!-- Eye-Slash Icon (Hide Password) -->
-              <svg id="eye-icon-hide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-              </svg>
-            </button>
+    <div id="auth-card" class="auth-card relative w-full max-w-md bg-white/90 backdrop-blur-md rounded-3xl border border-white shadow-2xl p-6 sm:p-8 my-auto">
+      <div class="auth-stagger">
+        <!-- Brand Header -->
+        <div class="text-center mb-6">
+          <div class="logo-bounce w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shadow-lg border-2 border-white select-none">
+            <svg class="w-9 h-9 draw-check" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
           </div>
+          <h1 class="text-3xl font-extrabold tracking-tight gradient-text">Q.Habit.Tracker</h1>
+          <p class="text-sm text-muted mt-1">Track daily values, hit targets, and sync across devices.</p>
         </div>
 
-        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-ink text-white text-sm font-bold hover:bg-stone-800 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2">
-          <span id="auth-submit-text">Sign In to My Board</span>
-        </button>
-      </form>
+        <!-- Auth Mode Tabs (sliding indicator) -->
+        <div class="relative grid grid-cols-2 bg-stone-100 p-1 rounded-xl border border-stone-200/80 mb-5">
+          <span id="auth-tab-indicator" class="absolute top-1 bottom-1 left-1 rounded-lg bg-indigo-600 shadow-md transition-transform duration-300 ease-out" style="width: calc(50% - 4px);"></span>
+          <button id="auth-tab-signin" type="button" onclick="setAuthMode('signin')" class="relative z-10 py-2 rounded-lg text-sm font-bold text-white transition-colors duration-300">
+            Sign In
+          </button>
+          <button id="auth-tab-signup" type="button" onclick="setAuthMode('signup')" class="relative z-10 py-2 rounded-lg text-sm font-bold text-stone-500 hover:text-ink transition-colors duration-300">
+            Create Account
+          </button>
+        </div>
 
-      <div class="mt-5 pt-4 border-t border-stone-100 text-center space-y-3">
-        <p class="text-xs text-muted">
-          Multi-account ready: every account has its own private, isolated cloud database.
-        </p>
-        <blockquote class="px-4 py-2.5 rounded-2xl bg-paper border border-borderWarm text-xs italic font-semibold text-stone-700">
-          “Developed by Le Quan”
-        </blockquote>
+        <!-- Error Alert Box -->
+        <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+        <!-- Email & Password Form -->
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <!-- Display Name (Registration Only) -->
+          <div id="auth-name-field" class="hidden">
+            <label for="auth-display-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Display Name</label>
+            <input type="text" id="auth-display-name" maxlength="40" autocomplete="name" placeholder="e.g., Alex Morgan" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="auth-email" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Email Address</label>
+            <input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none" />
+          </div>
+
+          <!-- Password Input with Show / Hide Toggle -->
+          <div>
+            <label for="auth-password" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Password</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="auth-password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="At least 6 characters"
+                class="w-full pl-4 pr-12 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none"
+              />
+              <button
+                type="button"
+                id="toggle-password-btn"
+                onclick="togglePasswordVisibility()"
+                aria-label="Show password"
+                aria-pressed="false"
+                title="Show password"
+                class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-stone-400 hover:text-indigo-600 focus:outline-none transition-colors rounded-r-xl"
+              >
+                <svg id="eye-icon-show" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="eye-icon-hide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="btn-shine w-full py-3 rounded-xl bg-ink text-white text-sm font-bold hover:bg-stone-800 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2">
+            <span id="auth-submit-text">Sign In to My Board</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 my-4">
+          <span class="flex-1 h-px bg-stone-200"></span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted">or</span>
+          <span class="flex-1 h-px bg-stone-200"></span>
+        </div>
+
+        <!-- Google Sign-In / Sign-Up -->
+        <div>
+          <button id="google-signin-btn" type="button" onclick="handleGoogleSignIn()" class="w-full py-3 rounded-xl bg-white border-2 border-stone-200 text-sm font-bold text-ink hover:border-indigo-400 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+              <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+              <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0124 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+              <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 01-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+            </svg>
+            <span id="google-btn-text">Continue with Google</span>
+          </button>
+          <p class="text-[11px] text-muted text-center mt-2">New here? Signing in with Google creates your account automatically.</p>
+        </div>
+
+        <!-- Footer: developer credit & contact -->
+        <div class="mt-5 pt-4 border-t border-stone-100 text-center space-y-2.5">
+          <blockquote class="dev-credit px-4 py-2.5 rounded-2xl bg-paper border border-borderWarm text-xs italic font-semibold text-stone-700">
+            “Developed by Quan Le”
+          </blockquote>
+          <!-- CHANGE THIS: replace your.email@example.com (in both places on the next line) with your real email -->
+          <p class="text-[11px] text-muted">Having an issue? Contact <a href="mailto:your.email@example.com?subject=Q.Habit.Tracker%20support" class="font-bold text-indigo-600 hover:text-indigo-800 hover:underline underline-offset-2">your.email@example.com</a></p>
+        </div>
       </div>
     </div>
   </div>
@@ -238,7 +438,7 @@
           </div>
           <div class="leading-tight">
             <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-ink">Habit Tracker</h1>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight gradient-text">Q.Habit.Tracker</h1>
               <!-- Cloud Sync Status Indicator -->
               <span id="sync-indicator" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
                 <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -306,7 +506,7 @@
               <!-- Data Actions -->
               <div class="space-y-1 pt-1">
                 <button onclick="loadDemoDataConfirm()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 hover:bg-stone-50 flex items-center gap-2 transition-colors">
-                  <span>✨</span> Load 35-Day Demo Data
+                  <span>✨</span> Load 1-Year Demo Data
                 </button>
                 <button onclick="exportDataJSON()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 hover:bg-stone-50 flex items-center gap-2 transition-colors">
                   <span>📥</span> Export JSON Backup
@@ -401,7 +601,7 @@
               </div>
               <p class="text-xs sm:text-sm text-muted mb-2.5">Enter your actual daily value for each habit to auto-check targets and earn stickers.</p>
               <div class="w-full sm:w-64 h-2 bg-stone-100 rounded-full overflow-hidden">
-                <div id="summary-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                <div id="summary-progress-bar" class="bar-shimmer h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 0%"></div>
               </div>
             </div>
           </div>
@@ -434,13 +634,13 @@
             ⭐
           </div>
           <h3 class="text-lg font-bold text-ink mb-1">Your habit board is empty!</h3>
-          <p class="text-sm text-muted max-w-md mx-auto mb-5">Create your first habit with a daily target, or load 35 days of realistic demo data to explore the monthly charts.</p>
+          <p class="text-sm text-muted max-w-md mx-auto mb-5">Create your first habit with a daily target, or load a full year of realistic demo data to explore the charts and heatmap.</p>
           <div class="flex flex-wrap items-center justify-center gap-3">
             <button onclick="openHabitModal()" class="px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-stone-800 transition-all shadow-sm">
               + Create First Habit
             </button>
             <button onclick="loadDemoDataConfirm()" class="px-5 py-2.5 rounded-xl bg-white border border-borderWarm text-stone-700 text-sm font-semibold hover:bg-stone-50 transition-all">
-              ✨ Load 35-Day Demo Data
+              ✨ Load 1-Year Demo Data
             </button>
           </div>
         </div>
@@ -457,13 +657,13 @@
                 <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider">Monthly Tracker</span>
               </div>
               <h2 class="text-lg sm:text-xl font-extrabold text-ink tracking-tight mt-1">Monthly Habit Value Progression</h2>
-              <p class="text-xs sm:text-sm text-muted">Daily actual values plotted against your target reference line.</p>
+              <p class="text-xs sm:text-sm text-muted">Daily actual values as vertical bars against your target reference line.</p>
             </div>
 
             <!-- Controls: Habit Selector + Month Navigator -->
             <div class="flex flex-wrap items-center gap-2.5">
               <!-- Habit Dropdown -->
-              <select id="monthly-habit-select" onchange="onMonthlyHabitChange()" class="px-3.5 py-2 rounded-xl border border-borderWarm bg-paper text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-ink/20 max-w-[220px]">
+              <select id="monthly-habit-select" onchange="onMonthlyHabitChange()" class="px-3.5 py-2 rounded-xl border border-borderWarm bg-paper text-sm font-bold text-ink focus:outline-none max-w-[220px]">
               </select>
 
               <!-- Month Navigator -->
@@ -507,15 +707,15 @@
             </div>
           </div>
 
-          <!-- Monthly Actual Values Line Chart -->
+          <!-- Monthly Actual Values Bar Chart -->
           <div class="relative h-72 sm:h-80 w-full">
             <canvas id="monthlyValueChart"></canvas>
           </div>
 
           <!-- Legend Key -->
           <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 text-xs font-medium text-muted pt-1">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Target Hit</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Logged (Missed Target)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Target Hit</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Logged (Missed Target)</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-5 border-t-2 border-dashed border-rose-500"></span> Target Reference Line</span>
           </div>
         </div>
@@ -575,7 +775,7 @@
 
         <!-- Two-Column Overall Charts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Overall Daily Completion % Area Chart -->
+          <!-- Overall Daily Target Hit % Bar Chart -->
           <div class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-sm">
             <div class="mb-4">
               <h3 class="text-base font-bold text-ink">Overall Daily Target Hit %</h3>
@@ -598,12 +798,12 @@
           </div>
         </div>
 
-        <!-- 12-Week Consistency Heatmap -->
+        <!-- 1-Year Consistency Heatmap -->
         <div class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-base font-bold text-ink">12-Week Consistency Heatmap</h3>
-              <p class="text-xs text-muted">Hover or tap any square to inspect exact daily targets hit</p>
+              <h3 class="text-base font-bold text-ink">1-Year Consistency Heatmap</h3>
+              <p id="heatmap-sub" class="text-xs text-muted">Hover or tap any square to inspect exact daily targets hit</p>
             </div>
             <div class="flex items-center gap-1.5 text-xs text-muted">
               <span>Less</span>
@@ -615,12 +815,18 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto pb-2">
-            <div class="inline-flex gap-2 min-w-max">
-              <div class="grid grid-rows-7 gap-1.5 text-[10px] font-medium text-muted pr-1 py-0.5">
-                <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span>
+          <div id="heatmap-scroll" class="overflow-x-auto pb-2">
+            <div class="heatmap-wrap inline-flex gap-2 min-w-max">
+              <div class="flex flex-col">
+                <div class="heat-months-spacer"></div>
+                <div class="heat-days text-muted font-medium pr-1">
+                  <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span>
+                </div>
               </div>
-              <div id="heatmap-grid" class="grid grid-flow-col grid-rows-7 gap-1.5"></div>
+              <div class="flex flex-col">
+                <div id="heatmap-months" class="heat-months text-muted font-semibold"></div>
+                <div id="heatmap-grid" class="heat-grid"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -658,13 +864,13 @@
         <!-- Habit Name -->
         <div>
           <label for="habit-name-input" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Habit Name</label>
-          <input type="text" id="habit-name-input" required maxlength="42" placeholder="e.g., Morning Run" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all" />
+          <input type="text" id="habit-name-input" required maxlength="42" placeholder="e.g., Morning Run" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink font-medium focus:outline-none" />
         </div>
 
         <!-- Habit Description -->
         <div>
           <label for="habit-desc-input" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Description</label>
-          <input type="text" id="habit-desc-input" maxlength="90" placeholder="e.g., Outdoor jog or treadmill cardio session" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all" />
+          <input type="text" id="habit-desc-input" maxlength="90" placeholder="e.g., Outdoor jog or treadmill cardio session" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper/50 text-ink text-sm font-medium focus:outline-none" />
         </div>
 
         <!-- Target Rule Row: Condition, Target Value, Unit -->
@@ -673,18 +879,18 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label for="habit-condition-input" class="block text-[11px] font-semibold text-stone-600 mb-1">Condition</label>
-              <select id="habit-condition-input" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-ink/20">
+              <select id="habit-condition-input" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-semibold text-ink focus:outline-none">
                 <option value="gte">At least (≥)</option>
                 <option value="lte">At most (≤)</option>
               </select>
             </div>
             <div>
               <label for="habit-target-input" class="block text-[11px] font-semibold text-stone-600 mb-1">Target Value</label>
-              <input type="number" id="habit-target-input" required step="any" min="0" placeholder="30" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-ink/20" />
+              <input type="number" id="habit-target-input" required step="any" min="0" placeholder="30" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-bold text-ink focus:outline-none" />
             </div>
             <div>
               <label for="habit-unit-input" class="block text-[11px] font-semibold text-stone-600 mb-1">Unit</label>
-              <input type="text" id="habit-unit-input" required maxlength="16" placeholder="mins" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-ink/20" />
+              <input type="text" id="habit-unit-input" required maxlength="16" placeholder="mins" class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-white text-sm font-semibold text-ink focus:outline-none" />
             </div>
           </div>
         </div>
@@ -692,7 +898,7 @@
         <!-- Custom Sticker Stamp Text -->
         <div>
           <label for="habit-stamp-input" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Sticker Stamp Text</label>
-          <input type="text" id="habit-stamp-input" maxlength="14" placeholder="TARGET HIT!" class="w-full px-4 py-2 rounded-xl border border-borderWarm bg-paper/50 text-ink font-bold uppercase tracking-wide text-sm focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all" />
+          <input type="text" id="habit-stamp-input" maxlength="14" placeholder="TARGET HIT!" class="w-full px-4 py-2 rounded-xl border border-borderWarm bg-paper/50 text-ink font-bold uppercase tracking-wide text-sm focus:outline-none" />
           <div class="flex flex-wrap gap-1.5 mt-2">
             <button type="button" onclick="setStampPreset('TARGET HIT!')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">TARGET HIT!</button>
             <button type="button" onclick="setStampPreset('DONE!')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">DONE!</button>
@@ -760,7 +966,11 @@
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       updateProfile,
-      signOut
+      signOut,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -791,6 +1001,13 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    // Chart.js: longer, more visible default animations
+    Chart.defaults.animation.duration = 900;
+    Chart.defaults.animation.easing = 'easeOutQuart';
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 
     /* ============================================================
        CONSTANTS & PALETTES
@@ -824,6 +1041,7 @@
     let unsubscribeSnapshot = null;
     let authMode = 'signin';
     let isSeedingNewUser = false;
+    let cardsAnimPending = true;   // play the card entrance animation on the next board render
 
     let state = {
       habits: [],
@@ -917,17 +1135,24 @@
       const errBox = document.getElementById('auth-error');
       errBox.classList.add('hidden');
 
+      const indicator = document.getElementById('auth-tab-indicator');
+      const onCls = 'relative z-10 py-2 rounded-lg text-sm font-bold text-white transition-colors duration-300';
+      const offCls = 'relative z-10 py-2 rounded-lg text-sm font-bold text-stone-500 hover:text-ink transition-colors duration-300';
+
       if (mode === 'signin') {
-        inBtn.className = 'py-2 rounded-lg text-sm font-bold bg-white text-ink shadow-xs transition-all';
-        upBtn.className = 'py-2 rounded-lg text-sm font-bold text-stone-500 hover:text-ink transition-all';
+        inBtn.className = onCls;
+        upBtn.className = offCls;
+        indicator.style.transform = 'translateX(0)';
         nameField.classList.add('hidden');
         nameInput.required = false;
         passwordInput.setAttribute('autocomplete', 'current-password');
         submitText.textContent = 'Sign In to My Board';
       } else {
-        upBtn.className = 'py-2 rounded-lg text-sm font-bold bg-white text-ink shadow-xs transition-all';
-        inBtn.className = 'py-2 rounded-lg text-sm font-bold text-stone-500 hover:text-ink transition-all';
+        upBtn.className = onCls;
+        inBtn.className = offCls;
+        indicator.style.transform = 'translateX(100%)';
         nameField.classList.remove('hidden');
+        replayAnim(nameField, 'anim-fade-up');
         nameInput.required = true;
         passwordInput.setAttribute('autocomplete', 'new-password');
         submitText.textContent = 'Create Private Account';
@@ -967,13 +1192,66 @@
         } else if (err.message) {
           msg = err.message;
         }
-        errBox.textContent = msg;
-        errBox.classList.remove('hidden');
+        showAuthError(msg);
       } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-70');
       }
     }
+
+    function showAuthError(msg) {
+      const errBox = document.getElementById('auth-error');
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+      replayAnim(document.getElementById('auth-card'), 'auth-shake');
+    }
+
+    /**
+     * Google sign-in. Works for both new and existing users:
+     * a first-time Google user gets an account (and starter data) automatically.
+     * Requires: Firebase Console → Authentication → Sign-in method → Google = Enabled,
+     * and the site's domain listed under Authentication → Settings → Authorized domains.
+     */
+    async function handleGoogleSignIn() {
+      const btn = document.getElementById('google-signin-btn');
+      const btnText = document.getElementById('google-btn-text');
+      document.getElementById('auth-error').classList.add('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      btnText.textContent = 'Opening Google...';
+
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          // Popups blocked (common on mobile / in-app browsers): fall back to a full-page redirect
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        }
+        if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
+          // User closed the window — not an error
+        } else if (err.code === 'auth/unauthorized-domain') {
+          showAuthError('This website domain is not authorized for Google sign-in. Add it in Firebase Console → Authentication → Settings → Authorized domains.');
+        } else if (err.code === 'auth/operation-not-allowed') {
+          showAuthError('Google sign-in is not enabled yet. Enable it in Firebase Console → Authentication → Sign-in method.');
+        } else if (err.code === 'auth/account-exists-with-different-credential') {
+          showAuthError('This email already has an account with a password. Sign in with email & password instead.');
+        } else {
+          showAuthError(err.message || 'Google sign-in failed. Please try again.');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        btnText.textContent = 'Continue with Google';
+      }
+    }
+
+    // Complete a redirect-based Google sign-in (fallback path) and surface any error
+    getRedirectResult(auth).catch(err => {
+      if (err && err.code && err.code !== 'auth/no-auth-event') {
+        showAuthError(err.message || 'Google sign-in failed. Please try again.');
+      }
+    });
 
     async function handleSignOut() {
       closeAccountMenu();
@@ -994,7 +1272,19 @@
       document.getElementById('account-header-name').textContent = name;
       document.getElementById('account-email-display').textContent = email;
       document.getElementById('account-uid-display').textContent = user.uid;
-      document.getElementById('account-avatar-letter').textContent = name.charAt(0).toUpperCase();
+      const avatar = document.getElementById('account-avatar-letter');
+      avatar.textContent = '';
+      if (user.photoURL) {
+        const img = document.createElement('img');
+        img.src = user.photoURL;
+        img.alt = '';
+        img.referrerPolicy = 'no-referrer';
+        img.className = 'w-7 h-7 rounded-lg object-cover';
+        img.onerror = () => { avatar.textContent = name.charAt(0).toUpperCase(); };
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = name.charAt(0).toUpperCase();
+      }
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -1008,6 +1298,7 @@
         togglePasswordVisibility(true);
         updateAccountUI(user);
         selectedDateStr = getTodayStr();
+        cardsAnimPending = true;
         subscribeToUserData(user.uid);
       } else {
         if (unsubscribeSnapshot) {
@@ -1018,6 +1309,7 @@
         selectedMonthlyHabitId = null;
         appShell.classList.add('hidden');
         authScreen.classList.remove('hidden');
+        replayAnim(document.getElementById('auth-card'), 'auth-card');
       }
     });
 
@@ -1034,22 +1326,33 @@
       setSyncStatus('syncing');
 
       const docRef = getUserDocRef(uid);
+      let firstSnapshot = true;
       unsubscribeSnapshot = onSnapshot(
         docRef,
         async (snap) => {
           if (snap.exists()) {
             const data = snap.data();
-            state.habits = Array.isArray(data.habits) ? data.habits : [];
-            state.logs = (data.logs && typeof data.logs === 'object') ? data.logs : {};
-            setSyncStatus('synced');
+            const incoming = {
+              habits: Array.isArray(data.habits) ? data.habits : [],
+              logs: (data.logs && typeof data.logs === 'object') ? data.logs : {}
+            };
+            if (!snap.metadata.hasPendingWrites) setSyncStatus('synced');
+            // Our own save echoes back here; if nothing changed, don't rebuild the UI
+            // (this keeps half-typed values in other habit cards from being wiped)
+            if (!firstSnapshot && stableStringify(incoming) === stableStringify(state)) return;
+            firstSnapshot = false;
+            state = incoming;
             renderActiveView();
           } else if (!isSeedingNewUser) {
-            // Brand-new account: pre-populate 5 realistic starter habits + 35 days of numeric values
+            // Brand-new account: pre-populate 5 realistic starter habits + 1 year of numeric values
             isSeedingNewUser = true;
+            firstSnapshot = false;
             state = buildDemoData();
+            cardsAnimPending = true;
+            renderActiveView();
             await saveStateToCloud();
             isSeedingNewUser = false;
-            showToast('Welcome! Starter habits & 35-day demo data loaded.');
+            showToast('Welcome! Starter habits & 1-year demo data loaded.');
           }
         },
         (error) => {
@@ -1084,7 +1387,7 @@
     }
 
     /* ============================================================
-       STARTER / DEMO DATA GENERATOR (35 DAYS SPANNING LAST & THIS MONTH)
+       STARTER / DEMO DATA GENERATOR (1 FULL YEAR, FILLS THE HEATMAP)
        ============================================================ */
     function buildDemoData() {
       const habits = [
@@ -1153,7 +1456,7 @@
       const logs = {};
       const today = getTodayStr();
 
-      for (let i = 35; i >= 1; i--) {
+      for (let i = 364; i >= 1; i--) {
         const dStr = addDays(today, -i);
         const dayEntry = {};
 
@@ -1337,18 +1640,21 @@
       if (view === 'daily') {
         dailySec.classList.remove('hidden');
         analyticsSec.classList.add('hidden');
+        cardsAnimPending = true;
+        replayAnim(dailySec, 'anim-fade-up');
         renderDailyBoard();
       } else {
         dailySec.classList.add('hidden');
         analyticsSec.classList.remove('hidden');
+        replayAnim(analyticsSec, 'anim-fade-up');
         renderAnalyticsPage();
       }
       updateNavButtons();
     }
 
     function updateNavButtons() {
-      const activeClass = 'bg-white text-ink shadow-xs';
-      const inactiveClass = 'text-stone-600 hover:text-ink';
+      const activeClass = 'bg-indigo-600 text-white shadow-md ring-2 ring-indigo-300';
+      const inactiveClass = 'text-stone-600 hover:text-ink hover:bg-white/70';
 
       ['desktop', 'mobile'].forEach(mode => {
         const dBtn = document.getElementById(`nav-daily-${mode}`);
@@ -1370,17 +1676,20 @@
       const next = addDays(selectedDateStr, delta);
       if (next > getTodayStr()) return;
       selectedDateStr = next;
+      cardsAnimPending = true;
       renderDailyBoard();
     }
 
     function selectDate(dateStr) {
       if (dateStr > getTodayStr()) return;
       selectedDateStr = dateStr;
+      cardsAnimPending = true;
       renderDailyBoard();
     }
 
     function jumpToToday() {
       selectedDateStr = getTodayStr();
+      cardsAnimPending = true;
       renderDailyBoard();
     }
 
@@ -1432,15 +1741,15 @@
         btn.onclick = () => selectDate(dStr);
         btn.className = `flex flex-col items-center py-2 px-1 rounded-2xl transition-all border ${
           isSelected
-            ? 'bg-ink text-white border-ink shadow-md scale-[1.03]'
-            : 'bg-paper/60 text-stone-700 border-transparent hover:bg-stone-100'
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg ring-4 ring-indigo-200 scale-105'
+            : 'bg-paper/60 text-stone-700 border-transparent hover:bg-stone-100 hover:-translate-y-0.5'
         }`;
 
         btn.innerHTML = `
-          <span class="text-[10px] sm:text-xs font-semibold ${isSelected ? 'text-stone-300' : 'text-muted'}">${dayName}</span>
+          <span class="text-[10px] sm:text-xs font-semibold ${isSelected ? 'text-indigo-100' : 'text-muted'}">${dayName}</span>
           <div class="relative w-10 h-10 my-1 flex items-center justify-center">
             <svg class="w-10 h-10" viewBox="0 0 40 40">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="${isSelected ? '#3F3F46' : '#E7E5E0'}" stroke-width="3.5"></circle>
+              <circle cx="20" cy="20" r="16" fill="none" stroke="${isSelected ? '#818CF8' : '#E7E5E0'}" stroke-width="3.5"></circle>
               <circle class="progress-ring-circle" cx="20" cy="20" r="16" fill="none" stroke="${strokeColor}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
             </svg>
             <span class="absolute text-xs font-bold ${isSelected ? 'text-white' : 'text-ink'}">${dayNum}</span>
@@ -1499,8 +1808,10 @@
 
       emptyState.classList.add('hidden');
       grid.innerHTML = '';
+      const animateCards = cardsAnimPending;
+      cardsAnimPending = false;
 
-      state.habits.forEach(habit => {
+      state.habits.forEach((habit, idx) => {
         const loggedVal = getLoggedValue(selectedDateStr, habit.id);
         const isLogged = loggedVal !== null;
         const hit = isLogged && isTargetHit(habit, loggedVal);
@@ -1537,9 +1848,13 @@
         const staticTransform = hit ? `transform: rotate(${tilt}deg); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.14));` : '';
 
         const card = document.createElement('div');
+        const justHit = hit && justStampedHabitId === habit.id;
         card.className = `habit-card bg-white rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden ${
           hit ? 'border-emerald-300 shadow-sm' : 'border-borderWarm'
-        }`;
+        } ${animateCards ? 'anim-fade-up' : ''} ${justHit ? 'card-hit-pulse' : ''}`;
+        if (animateCards) card.style.setProperty('--d', `${idx * 70}ms`);
+        // Bars grow from 0 when the card animates in, or when its target was just hit
+        const growBar = animateCards || justHit;
 
         card.innerHTML = `
           ${hit ? `<div class="absolute top-0 left-0 right-0 h-1" style="background-color: ${color.bg}"></div>` : ''}
@@ -1553,7 +1868,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h4 class="text-base font-extrabold text-ink leading-snug truncate">${escapeHtml(habit.name)}</h4>
-                  ${streak > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-orange-50 text-orange-700">🔥 ${streak}d</span>` : ''}
+                  ${streak > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-orange-50 text-orange-700"><span class="anim-flame">🔥</span> ${streak}d</span>` : ''}
                 </div>
                 <p class="text-xs text-muted mt-0.5 line-clamp-2">${escapeHtml(habit.description || 'Daily target habit')}</p>
                 <div class="mt-2">
@@ -1590,7 +1905,7 @@
                   value="${isLogged ? loggedVal : ''}"
                   placeholder="Enter value"
                   onkeydown="if(event.key === 'Enter'){ event.preventDefault(); saveDailyValue('${habit.id}', event); }"
-                  class="w-full pl-3 pr-14 py-2 rounded-xl border border-borderWarm bg-paper/70 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink transition-all"
+                  class="w-full pl-3 pr-14 py-2 rounded-xl border border-borderWarm bg-paper/70 text-sm font-bold text-ink focus:outline-none"
                 />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-muted pointer-events-none">
                   ${escapeHtml(habit.unit)}
@@ -1621,7 +1936,7 @@
             <!-- Progress Bar & Status / Celebratory Sticker -->
             <div class="space-y-2">
               <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-500" style="width: ${barPct}%; background-color: ${barColor};"></div>
+                <div class="habit-bar h-full rounded-full transition-all duration-700 ease-out ${hit ? 'bar-shimmer' : ''}" data-width="${barPct}" style="width: ${growBar ? 0 : barPct}%; background-color: ${barColor};"></div>
               </div>
 
               <div class="flex items-center justify-between gap-2 min-h-[38px]">
@@ -1643,6 +1958,11 @@
 
         grid.appendChild(card);
       });
+
+      // Animate progress bars from 0 → value on the next frame
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        grid.querySelectorAll('.habit-bar').forEach(bar => { bar.style.width = `${bar.dataset.width}%`; });
+      }));
     }
 
     function saveDailyValue(habitId, event) {
@@ -1707,12 +2027,14 @@
       }
       const colors = [primaryColor, '#F59E0B', '#10B981', '#6366F1', '#F43F5E'];
 
-      for (let i = 0; i < 16; i++) {
+      const COUNT = 40;
+      for (let i = 0; i < COUNT; i++) {
         const p = document.createElement('div');
         p.className = 'confetti-particle';
-        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-        const dist = 36 + Math.random() * 48;
-        const size = 5 + Math.random() * 4;
+        const angle = (Math.PI * 2 * i) / COUNT + (Math.random() - 0.5) * 0.5;
+        const dist = 70 + Math.random() * 110;
+        const size = 6 + Math.random() * 6;
+        if (i % 3 === 0) p.style.borderRadius = '50%';
 
         p.style.left = `${cx}px`;
         p.style.top = `${cy}px`;
@@ -1720,11 +2042,11 @@
         p.style.height = `${size}px`;
         p.style.backgroundColor = colors[i % colors.length];
         p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 12}px`);
-        p.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+        p.style.setProperty('--rot', `${Math.round(Math.random() * 720)}deg`);
 
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 700);
+        setTimeout(() => p.remove(), 1150);
       }
     }
 
@@ -1756,7 +2078,7 @@
       [7, 30, 90].forEach(d => {
         const btn = document.getElementById(`tf-btn-${d}`);
         btn.className = d === analyticsTimeframe
-          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-ink text-white shadow-xs'
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md ring-2 ring-indigo-300'
           : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-ink';
       });
     }
@@ -1925,30 +2247,30 @@
       document.getElementById('mkpi-hits').textContent = `${hitCount} days (${hitPct}%)`;
       document.getElementById('mkpi-hits-sub').textContent = `Out of ${loggedCount} logged days`;
 
-      // Render Chart.js Monthly Line Chart
+      // Render Chart.js Monthly Vertical Bar Chart (+ dashed target line)
       const ctx = document.getElementById('monthlyValueChart').getContext('2d');
       if (monthlyValueChartInstance) monthlyValueChartInstance.destroy();
 
       monthlyValueChartInstance = new Chart(ctx, {
-        type: 'line',
+        type: 'bar',
         data: {
           labels,
           datasets: [
             {
+              type: 'bar',
               label: `Actual (${habit.unit})`,
               data: actualData,
-              borderColor: color.bg,
-              backgroundColor: 'rgba(16, 185, 129, 0.08)',
-              borderWidth: 2.5,
-              tension: 0.25,
-              spanGaps: true,
-              pointRadius: 5,
-              pointHoverRadius: 7,
-              pointBackgroundColor: pointColors,
-              pointBorderColor: pointBorders,
-              pointBorderWidth: 2
+              backgroundColor: pointColors,
+              hoverBackgroundColor: color.bg,
+              borderRadius: 6,
+              borderSkipped: false,
+              maxBarThickness: 26,
+              categoryPercentage: 0.8,
+              barPercentage: 0.9,
+              order: 2
             },
             {
+              type: 'line',
               label: `Target (${condSymbol} ${formatNumber(targetVal)} ${habit.unit})`,
               data: targetLineData,
               borderColor: '#F43F5E',
@@ -1956,7 +2278,8 @@
               borderDash: [6, 6],
               pointRadius: 0,
               pointHoverRadius: 0,
-              fill: false
+              fill: false,
+              order: 1
             }
           ]
         },
@@ -1964,6 +2287,9 @@
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
+          animation: {
+            delay: (c) => (c.type === 'data' && c.mode === 'default' && c.datasetIndex === 0) ? c.dataIndex * 22 : 0
+          },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -1971,10 +2297,7 @@
               padding: 12,
               cornerRadius: 12,
               callbacks: {
-                title: (items) => {
-                  const idx = items[0].dataIndex;
-                  return fullDates[idx];
-                },
+                title: (items) => fullDates[items[0].dataIndex],
                 label: (ctxItem) => {
                   if (ctxItem.datasetIndex === 1) {
                     return ` Target: ${condSymbol} ${formatNumber(targetVal)} ${habit.unit}`;
@@ -1994,11 +2317,7 @@
             y: {
               beginAtZero: true,
               suggestedMax: Math.max(targetVal * 1.25, 10),
-              ticks: {
-                color: '#78716C',
-                font: { size: 11 },
-                callback: v => `${formatNumber(v)}`
-              },
+              ticks: { color: '#78716C', font: { size: 11 }, callback: v => `${formatNumber(v)}` },
               grid: { color: '#F0EEE9' }
             },
             x: {
@@ -2015,32 +2334,31 @@
       const ctx = document.getElementById('progressionChart').getContext('2d');
       if (progressionChartInstance) progressionChartInstance.destroy();
 
-      const gradient = ctx.createLinearGradient(0, 0, 0, 240);
-      gradient.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
-      gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+      const barColors = data.map(v => v >= 80 ? '#059669' : v >= 50 ? '#34D399' : v > 0 ? '#F59E0B' : '#E7E5E0');
+      const stepDelay = Math.max(4, Math.round(700 / Math.max(1, data.length)));
 
       progressionChartInstance = new Chart(ctx, {
-        type: 'line',
+        type: 'bar',
         data: {
           labels,
           datasets: [{
             label: 'Target Hit %',
             data,
-            borderColor: '#10B981',
-            backgroundColor: gradient,
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.35,
-            pointRadius: analyticsTimeframe <= 30 ? 3 : 0,
-            pointHoverRadius: 5,
-            pointBackgroundColor: '#10B981',
-            pointBorderColor: '#FFFFFF',
-            pointBorderWidth: 2
+            backgroundColor: barColors,
+            hoverBackgroundColor: '#4F46E5',
+            borderRadius: analyticsTimeframe <= 30 ? 5 : 2,
+            borderSkipped: false,
+            maxBarThickness: 28,
+            categoryPercentage: 0.85,
+            barPercentage: 0.9
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: {
+            delay: (c) => (c.type === 'data' && c.mode === 'default') ? c.dataIndex * stepDelay : 0
+          },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -2052,7 +2370,7 @@
           },
           scales: {
             y: { min: 0, max: 100, ticks: { callback: v => `${v}%`, color: '#78716C', font: { size: 11 } }, grid: { color: '#F0EEE9' } },
-            x: { ticks: { maxTicksLimit: 8, color: '#78716C', font: { size: 11 } }, grid: { display: false } }
+            x: { ticks: { maxTicksLimit: 8, maxRotation: 0, color: '#78716C', font: { size: 11 } }, grid: { display: false } }
           }
         }
       });
@@ -2072,25 +2390,34 @@
             data: sorted.map(item => item.rate),
             backgroundColor: sorted.map(item => getColorObj(item.habit.color).bg),
             borderRadius: 8,
-            barThickness: 22
+            borderSkipped: false,
+            maxBarThickness: 48
           }]
         },
         options: {
-          indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
+          animation: {
+            delay: (c) => (c.type === 'data' && c.mode === 'default') ? c.dataIndex * 120 : 0
+          },
           plugins: {
             legend: { display: false },
             tooltip: {
               backgroundColor: '#1C1917',
               padding: 10,
               cornerRadius: 10,
-              callbacks: { label: c => ` ${c.parsed.x}% target hit rate` }
+              callbacks: { label: c => ` ${c.parsed.y}% target hit rate` }
             }
           },
           scales: {
-            x: { min: 0, max: 100, ticks: { callback: v => `${v}%`, color: '#78716C', font: { size: 11 } }, grid: { color: '#F0EEE9' } },
-            y: { ticks: { color: '#1C1917', font: { size: 12, weight: '600' } }, grid: { display: false } }
+            y: { min: 0, max: 100, ticks: { callback: v => `${v}%`, color: '#78716C', font: { size: 11 } }, grid: { color: '#F0EEE9' } },
+            x: {
+              ticks: {
+                color: '#1C1917', font: { size: 11, weight: '600' }, maxRotation: 30, autoSkip: false,
+                callback: function (v) { const l = this.getLabelForValue(v); return l.length > 14 ? l.slice(0, 13) + '…' : l; }
+              },
+              grid: { display: false }
+            }
           }
         }
       });
@@ -2098,24 +2425,46 @@
 
     function renderHeatmap() {
       const grid = document.getElementById('heatmap-grid');
+      const monthsRow = document.getElementById('heatmap-months');
+      const WEEKS = 53; // 1 full year, ending with the current week
       grid.innerHTML = '';
+      monthsRow.innerHTML = '';
 
       const today = new Date();
       const todayStr = formatDateStr(today);
       const dayOfWeekMon0 = (today.getDay() + 6) % 7;
-      const startDate = new Date(today);
-      startDate.setDate(today.getDate() - dayOfWeekMon0 - (11 * 7));
+      const startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() - dayOfWeekMon0 - (WEEKS - 1) * 7);
 
       const totalHabits = state.habits.length;
+      const frag = document.createDocumentFragment();
+      let activeDays = 0;
+      let perfectDays = 0;
+      let lastLabelWeek = -4;
+      let lastLabelMonth = -1;
 
-      for (let i = 0; i < 84; i++) {
-        const dt = new Date(startDate);
-        dt.setDate(startDate.getDate() + i);
+      for (let i = 0; i < WEEKS * 7; i++) {
+        const dt = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
         const dStr = formatDateStr(dt);
         const isFuture = dStr > todayStr;
+        const week = Math.floor(i / 7);
+
+        // Month label above the first week column of each new month
+        if (i % 7 === 0) {
+          const m = dt.getMonth();
+          if (m !== lastLabelMonth && week - lastLabelWeek >= 3) {
+            const lbl = document.createElement('span');
+            lbl.textContent = dt.toLocaleDateString('en-US', { month: 'short' });
+            lbl.style.gridColumn = `${week + 1} / span 3`;
+            monthsRow.appendChild(lbl);
+            lastLabelWeek = week;
+          }
+          lastLabelMonth = m;
+        }
 
         const hits = isFuture ? 0 : getDayHitCount(dStr);
         const pct = (!isFuture && totalHabits > 0) ? Math.round((hits / totalHabits) * 100) : 0;
+        if (hits > 0) activeDays++;
+        if (pct === 100) perfectDays++;
 
         let colorClass = 'bg-stone-100 border border-stone-200/70';
         if (isFuture) colorClass = 'bg-transparent border border-dashed border-stone-200/50';
@@ -2124,27 +2473,49 @@
         else if (pct > 0) colorClass = 'bg-emerald-200';
 
         const cell = document.createElement('div');
-        cell.className = `w-4 h-4 sm:w-5 sm:h-5 rounded-[4px] transition-transform hover:scale-125 cursor-pointer ${colorClass}`;
-
+        cell.className = `heat-cell heat-cell-in ${colorClass}`;
+        cell.style.animationDelay = `${week * 14}ms`;
         if (!isFuture) {
-          const prettyDate = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          const tipText = `${prettyDate}: ${hits}/${totalHabits} targets hit (${pct}%)`;
-          cell.addEventListener('mouseenter', e => showHeatmapTooltip(e, tipText));
-          cell.addEventListener('mouseleave', hideHeatmapTooltip);
-          cell.addEventListener('click', e => {
-            showHeatmapTooltip(e, tipText);
-            setTimeout(hideHeatmapTooltip, 2200);
-          });
+          const prettyDate = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+          cell.dataset.tip = `${prettyDate}: ${hits}/${totalHabits} targets hit (${pct}%)`;
+        } else {
+          cell.style.cursor = 'default';
         }
-        grid.appendChild(cell);
+        frag.appendChild(cell);
+      }
+      grid.appendChild(frag);
+
+      document.getElementById('heatmap-sub').textContent =
+        `Last 12 months · ${activeDays} active days · ${perfectDays} perfect days — hover or tap a square for details`;
+
+      // Show the most recent weeks first on small screens
+      const scroller = document.getElementById('heatmap-scroll');
+      scroller.scrollLeft = scroller.scrollWidth;
+
+      // One set of listeners for all 371 cells (event delegation)
+      if (!grid.dataset.bound) {
+        grid.dataset.bound = '1';
+        grid.addEventListener('mouseover', e => {
+          const c = e.target.closest('.heat-cell');
+          if (c && c.dataset.tip) showHeatmapTooltip(e, c.dataset.tip, c);
+        });
+        grid.addEventListener('mouseleave', hideHeatmapTooltip);
+        grid.addEventListener('click', e => {
+          const c = e.target.closest('.heat-cell');
+          if (c && c.dataset.tip) {
+            showHeatmapTooltip(e, c.dataset.tip, c);
+            clearTimeout(grid._tipTimer);
+            grid._tipTimer = setTimeout(hideHeatmapTooltip, 2200);
+          }
+        });
       }
     }
 
-    function showHeatmapTooltip(e, text) {
+    function showHeatmapTooltip(e, text, el = e.target) {
       const tip = document.getElementById('heatmap-tooltip');
       tip.textContent = text;
       tip.classList.remove('hidden');
-      const rect = e.target.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
       tip.style.left = `${Math.min(window.innerWidth - tip.offsetWidth - 12, Math.max(12, rect.left + rect.width / 2 - tip.offsetWidth / 2))}px`;
       tip.style.top = `${rect.top - tip.offsetHeight - 8}px`;
     }
@@ -2212,7 +2583,7 @@
         insights.push({
           icon: '🎯',
           title: 'Focus Opportunity',
-          body: `<strong>${escapeHtml(lowest.habit.name)}</strong> is currently at <strong>${lowest.rate}%</strong>. Check its monthly line chart above to spot where values dip.`
+          body: `<strong>${escapeHtml(lowest.habit.name)}</strong> is currently at <strong>${lowest.rate}%</strong>. Check its monthly bar chart above to spot where values dip.`
         });
       }
 
@@ -2272,6 +2643,7 @@
 
       renderModalPickers();
       modal.classList.remove('hidden');
+      replayAnim(modal.firstElementChild, 'anim-pop-in');
       setTimeout(() => nameInput.focus(), 50);
     }
 
@@ -2393,11 +2765,23 @@
 
     function loadDemoDataConfirm() {
       closeAccountMenu();
-      state = buildDemoData();
-      selectedMonthlyHabitId = state.habits[0].id;
-      showToast('35-day demo data loaded!');
-      renderActiveView();
-      saveStateToCloud();
+      const apply = () => {
+        state = buildDemoData();
+        selectedMonthlyHabitId = state.habits[0].id;
+        cardsAnimPending = true;
+        showToast('1-year demo data loaded!');
+        renderActiveView();
+        saveStateToCloud();
+      };
+      // Previously this silently overwrote real data — now it asks first if any exists
+      if (state.habits.length === 0) { apply(); return; }
+      showConfirmModal({
+        icon: '✨',
+        title: 'Replace your data with demo data?',
+        desc: 'Your current habits and logged values will be replaced by 1 year of sample data. Export a JSON backup first if you want to keep them.',
+        btnText: 'Load Demo Data',
+        onConfirm: apply
+      });
     }
 
     function exportDataJSON() {
@@ -2406,7 +2790,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `habit-tracker-backup-${getTodayStr()}.json`;
+      a.download = `q-habit-tracker-backup-${getTodayStr()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2435,7 +2819,9 @@
         closeConfirmModal();
         onConfirm();
       };
-      document.getElementById('confirm-modal').classList.remove('hidden');
+      const confirmModal = document.getElementById('confirm-modal');
+      confirmModal.classList.remove('hidden');
+      replayAnim(confirmModal.firstElementChild, 'anim-pop-in');
     }
 
     function closeConfirmModal() {
@@ -2443,7 +2829,9 @@
     }
 
     function toggleAccountMenu() {
-      document.getElementById('account-menu-dropdown').classList.toggle('hidden');
+      const menu = document.getElementById('account-menu-dropdown');
+      menu.classList.toggle('hidden');
+      if (!menu.classList.contains('hidden')) replayAnim(menu, 'anim-pop-in');
     }
 
     function closeAccountMenu() {
@@ -2472,6 +2860,23 @@
       }, 2400);
     }
 
+    /** Restart a CSS animation class on an element */
+    function replayAnim(el, cls) {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth; // force reflow so the animation can play again
+      el.classList.add(cls);
+    }
+
+    /** JSON with sorted keys, so two equal objects always compare equal */
+    function stableStringify(v) {
+      if (Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
+      if (v && typeof v === 'object') {
+        return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stableStringify(v[k])).join(',') + '}';
+      }
+      return JSON.stringify(v);
+    }
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -2485,6 +2890,7 @@
       togglePasswordVisibility,
       setAuthMode,
       handleAuthSubmit,
+      handleGoogleSignIn,
       handleSignOut,
       switchView,
       shiftSelectedDate,
